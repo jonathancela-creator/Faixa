@@ -78,6 +78,11 @@
   --touch-min: 44px;
   --touch-comfortable: 48px;
   --touch-large: 56px;
+  /* Primitivas de grosor (Figma: Primitives/stroke/*). */
+  --stroke-1: 1px;
+  --stroke-1-5: 1.5px;
+  --stroke-2: 2px;
+  --stroke-3: 3px;
   --stroke-hairline: 1px;
   --stroke-focus: 2px;
 
@@ -85,8 +90,8 @@
      Light: gi-500 da 4.5–5.3:1 sobre canvas, surface y subtle. */
   --belt-outline: var(--gi-500);
   /* Grosor del contorno: 2 px en Belt Bar hero (ceremonia), 1 px en compact y Belt Badge. */
-  --stroke-belt: var(--stroke-hairline);
-  --stroke-belt-hero: 2px;
+  --stroke-belt: var(--stroke-1);
+  --stroke-belt-hero: var(--stroke-2);
 
   /* Familias */
   --font-display: "Bricolage Grotesque", system-ui, sans-serif;
