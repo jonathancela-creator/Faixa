@@ -1,0 +1,38 @@
+# Diseño
+
+Figma: key `LlQqLN3hEP1JJj2o7XtZRk`. El contrato de dirección está en la página "Read me" (3:140).
+
+## Tesis
+La cinta, la manga negra y las líneas de esparadrapo ya son una notación. Faixa usa solo esa. Evita la estética de gimnasio oscuro/rojo y el minimalismo zen beige.
+
+## Tipografía
+Bricolage Grotesque (display y ceremonia), Geist (UI), Geist Mono (solo datos reales).
+
+| Estilo | Fuente | Tamaño / interlínea |
+|---|---|---|
+| display/xl | Bricolage ExtraBold (96pt opsz) | 64/64 |
+| display/lg | Bricolage Bold | 44/46 |
+| display/md | Bricolage Bold | 32/36 |
+| title/lg | Bricolage SemiBold | 24/28 |
+| title/md | Geist SemiBold | 20/26 |
+| title/sm | Geist SemiBold | 16/22 |
+| body/lg, md, sm | Geist Regular | 18/27, 16/24, 14/20 |
+| label/md, sm | Geist Medium | 14/18, 12/16 |
+| data/md, sm | Geist Mono Medium | 14/18, 12/16 |
+
+Sombras: shadow/sm, md, lg (valores en Figma; no están en tokens.css).
+
+## Páginas de componentes
+Icons 5:2 · Button 6:2 · Icon Button 6:156 · Fields 7:2 · Segmented 7:132 · Badges & Chips 8:2 · Belt Bar 8:85 · Avatar & Card 9:2 · Rows 10:2 · Navigation 12:2 · Feedback 14:2 · Overlays & Data 16:2 · Photo 50:2
+
+Los dos que cargan la tesis: **Belt Bar** (las stripes son dato) y **Requirement Row** (5 estados).
+
+## Pantallas
+| Flujo | Página | Pantallas |
+|---|---|---|
+| Invitación → promoción | 20:2 | S01 26:520 · S02 20:3 · S03 21:87 · S04 21:166 · S05 22:212 · S06 23:310 · S07 23:377 · S08 24:388 · S09 25:424 |
+| Open Mat | 30:2 | O01 33:400 · O02 30:3 · O02b 30:251 · O03 31:214 · O04 32:262 · O05 32:383 · O06 33:533 · O07 34:539 |
+| Administración | 38:2 | A01 41:932 · A02 38:3 · A03 39:165 · A04 39:535 · A05 40:710 |
+| Perfil y estados | 44:2 | P01 44:3 · P02 44:218 · P03 46:211 · P04 46:426 · E01 47:385 · E02 47:478 · E03 47:577 |
+
+Prototipo continuo: página "Demo · Un día en Faixa" (53:3066).
