@@ -8,6 +8,7 @@ import {
   academy, beltLabel, classSession, initialEvents, initiallyPresent, MarkEvent, requirements, Student, students,
 } from '../data/mock';
 import { shadow, size, T, useColors } from '../theme';
+import { t } from '../i18n';
 
 export type DemoState = 'ready' | 'loading' | 'empty' | 'error';
 
@@ -43,7 +44,7 @@ export function AttendanceScreen({ demo, offline, onRetry }: { demo: DemoState; 
   // Al volver la conexión, lo guardado en el teléfono se sincroniza.
   useEffect(() => {
     if (wasOffline.current && !offline && pending > 0) {
-      show({ message: `Synced ${pending} change${pending === 1 ? '' : 's'}.` });
+      show({ message: t.synced(pending) });
       setPending(0);
     }
     wasOffline.current = offline;
@@ -69,11 +70,11 @@ export function AttendanceScreen({ demo, offline, onRetry }: { demo: DemoState; 
     const technique = requirements.find((r) => r.id === reqId)!.technique;
     if (kind === 'shown') {
       show({
-        message: `${technique} marked shown for ${s.name.split(' ')[0]}`,
+        message: t.markedShown(technique, s.name),
         undo: () => { mark(s, reqId, 'unshown'); setToast(null); },
       });
     } else {
-      show({ message: `${technique} unmarked.` });
+      show({ message: t.unmarked(technique) });
     }
   };
 
@@ -82,8 +83,8 @@ export function AttendanceScreen({ demo, offline, onRetry }: { demo: DemoState; 
 
   const metaFor = (s: Student) => {
     const n = shownToday(s);
-    if (n > 0) return `${n} shown today`;
-    return s.stripes === 0 ? 'No stripes yet' : `${s.stripes} stripe${s.stripes === 1 ? '' : 's'}`;
+    if (n > 0) return t.shownToday(n);
+    return t.stripes(s.stripes);
   };
 
   const open = students.find((s) => s.id === openId) ?? null;
@@ -93,32 +94,30 @@ export function AttendanceScreen({ demo, offline, onRetry }: { demo: DemoState; 
       <TopBar title={classSession.title} />
       {offline && (
         <Banner
-          title="No connection — saving on this phone"
-          body={pending > 0
-            ? `${pending} change${pending === 1 ? ' is' : 's are'} kept here. They sync when you’re back online.`
-            : 'Everything you mark is kept here and syncs when you’re back online.'}
+          title={t.offlineTitle}
+          body={pending > 0 ? t.offlinePending(pending) : t.offlineIdle}
         />
       )}
 
       {demo === 'loading' && (
-        <View style={styles.center}><ActivityIndicator color={c.colorFgSecondary} /><T v="bodySm" c="colorFgSecondary">Loading the class…</T></View>
+        <View style={styles.center}><ActivityIndicator color={c.colorFgSecondary} /><T v="bodySm" c="colorFgSecondary">{t.loading}</T></View>
       )}
 
       {demo === 'error' && (
         <View style={styles.center}>
-          <T v="titleSm">Couldn’t load this class</T>
+          <T v="titleSm">{t.errorTitle}</T>
           <T v="bodySm" c="colorFgSecondary" style={styles.centerText}>
-            Nothing you marked was lost. Check the connection and try again.
+            {t.errorBody}
           </T>
-          <View style={{ alignSelf: 'stretch' }}><Button kind="secondary" label="Try again" onPress={onRetry} /></View>
+          <View style={{ alignSelf: 'stretch' }}><Button kind="secondary" label={t.retry} onPress={onRetry} /></View>
         </View>
       )}
 
       {demo === 'empty' && (
         <View style={styles.center}>
-          <T v="titleSm">No students on this class yet</T>
+          <T v="titleSm">{t.emptyTitle}</T>
           <T v="bodySm" c="colorFgSecondary" style={styles.centerText}>
-            Add students from the academy on desktop. Attendance and marks show up here once they’re enrolled.
+            {t.emptyBody}
           </T>
         </View>
       )}
@@ -128,7 +127,7 @@ export function AttendanceScreen({ demo, offline, onRetry }: { demo: DemoState; 
           <Section>
             <View style={styles.head}>
               <T v="dataSm" c="colorFgSecondary">{`${classSession.when} · ${academy.name}`}</T>
-              <T v="titleLg">{`${present.size} here`}</T>
+              <T v="titleLg">{t.hereCount(present.size)}</T>
             </View>
           </Section>
           <View style={{ borderTopWidth: size.strokeHairline, borderTopColor: c.colorBorderDefault }}>
@@ -153,16 +152,13 @@ export function AttendanceScreen({ demo, offline, onRetry }: { demo: DemoState; 
           onTogglePresent={() => togglePresent(open)}
           onMark={mark}
           onClose={() => setOpenId(null)}
+          toast={toast}
         />
       )}
 
-      {toast && (
-        // Con la hoja abierta, el aviso va arriba: abajo taparía "Done".
-        <View
-          style={[styles.toastWrap, open ? { top: insets.top + size.touchComfortable + size.spaceSm } : { bottom: insets.bottom + size.spaceLg }]}
-          pointerEvents="box-none"
-        >
-          <Toast message={toast.message} action={toast.undo ? 'Undo' : undefined} onAction={toast.undo} />
+      {toast && !open && (
+        <View style={[styles.toastWrap, { bottom: insets.bottom + size.spaceLg }]} pointerEvents="box-none">
+          <Toast message={toast.message} action={toast.undo ? t.undo : undefined} onAction={toast.undo} />
         </View>
       )}
     </View>
@@ -170,10 +166,11 @@ export function AttendanceScreen({ demo, offline, onRetry }: { demo: DemoState; 
 }
 
 function StudentSheet({
-  student, events, present, onTogglePresent, onMark, onClose,
+  student, events, present, onTogglePresent, onMark, onClose, toast,
 }: {
   student: Student; events: MarkEvent[]; present: boolean; onTogglePresent: () => void;
   onMark: (s: Student, reqId: string, kind: 'shown' | 'unshown') => void; onClose: () => void;
+  toast: ToastState;
 }) {
   const c = useColors();
   const insets = useSafeAreaInsets();
@@ -205,7 +202,7 @@ function StudentSheet({
       <Pressable
         style={[StyleSheet.absoluteFill, { backgroundColor: c.colorBgOverlay, opacity: 0.4 }]}
         onPress={onClose}
-        accessibilityLabel="Close"
+        accessibilityLabel={t.close}
       />
       <View
         style={[styles.sheet, { backgroundColor: c.colorBgSurface, boxShadow: shadow.shadowLg, paddingBottom: insets.bottom + size.spaceLg }]}
@@ -227,34 +224,34 @@ function StudentSheet({
           style={[styles.checkIn, { borderColor: c.colorBorderDefault }]}
           accessibilityRole="checkbox"
           accessibilityState={{ checked: present, disabled: markedToday }}
-          accessibilityLabel="Here today"
+          accessibilityLabel={t.hereToday}
         >
           <CheckCircle on={present} />
           <View style={{ flex: 1, gap: size.space2 }}>
-            <T v="titleSm">Here today</T>
+            <T v="titleSm">{t.hereToday}</T>
             <T v="bodySm" c="colorFgSecondary">
-              {markedToday ? `Marked today, so ${student.name.split(' ')[0]} was here.` : present ? 'Checked in.' : 'Tap to check in.'}
+              {markedToday ? t.hereLocked(student.name) : present ? t.checkedIn : t.tapToCheckIn}
             </T>
           </View>
         </Pressable>
 
-        <T v="bodySm" c="colorFgSecondary">Tap a technique when you see {student.name.split(' ')[0]} do it.</T>
+        <T v="bodySm" c="colorFgSecondary">{t.tapTechnique(student.name)}</T>
 
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips} accessibilityRole="tablist">
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.chipRow} contentContainerStyle={styles.chips} accessibilityRole="tablist">
           {categories.map((x) => (
             <Chip key={x.name} label={x.open ? `${x.name} · ${x.open}` : x.name} selected={x.name === cat} onPress={() => setCat(x.name)} />
           ))}
         </ScrollView>
 
-        <ScrollView style={{ maxHeight: SHEET_LIST_MAX }}>
+        <ScrollView style={{ maxHeight: SHEET_LIST_MAX, flexShrink: 1 }}>
           {list.length > 0 ? (
             <>
-              <T v="labelMd" c="colorFgSecondary" style={{ marginBottom: size.spaceXs }}>Still open</T>
+              <T v="labelMd" c="colorFgSecondary" style={{ marginBottom: size.spaceXs }}>{t.stillOpen}</T>
               {list.map((r) => (
                 <RequirementRow
                   key={r.id}
                   technique={r.technique}
-                  category={`${r.category.replace(/s$/, '')} · ${r.required ? 'required' : 'optional'}`}
+                  category={`${r.kind} · ${r.required ? t.required : t.optional}`}
                   shown={isShown(r.id)}
                   shownToday={isToday(r.id)}
                   onPress={() => onMark(student, r.id, isShown(r.id) ? 'unshown' : 'shown')}
@@ -262,16 +259,18 @@ function StudentSheet({
               ))}
             </>
           ) : (
-            <T v="bodySm" c="colorFgSecondary">Everything in {cat} is already shown.</T>
+            <T v="bodySm" c="colorFgSecondary">{t.allShown(cat)}</T>
           )}
           {already.length > 0 && (
             <T v="bodySm" c="colorFgTertiary" style={{ marginTop: size.spaceMd }}>
-              Already shown in {cat}: {already.map((r) => r.technique).join(', ')}
+              {t.alreadyShown(cat, already.map((r) => r.technique).join(', '))}
             </T>
           )}
         </ScrollView>
 
-        <Button kind="secondary" label="Done" onPress={onClose} />
+        {/* Con la hoja abierta el aviso va dentro, sobre el botón: flotando tapaba el nombre o "Done". */}
+        {toast && <Toast message={toast.message} action={toast.undo ? t.undo : undefined} onAction={toast.undo} />}
+        <Button kind="secondary" label={t.done} onPress={onClose} />
       </View>
     </View>
   );
@@ -279,6 +278,8 @@ function StudentSheet({
 
 // Alto máximo de la lista dentro de la hoja: deja ver la lista de la clase detrás.
 const SHEET_LIST_MAX = 300;
+// La hoja nunca pasa de este alto; en pantallas bajas se encoge la lista, no el nombre.
+const SHEET_MAX = '92%';
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
@@ -287,7 +288,7 @@ const styles = StyleSheet.create({
   centerText: { textAlign: 'center', marginBottom: size.spaceMd },
   toastWrap: { position: 'absolute', left: size.spaceMd, right: size.spaceMd },
   sheet: {
-    position: 'absolute', left: 0, right: 0, bottom: 0, gap: size.spaceMd,
+    position: 'absolute', left: 0, right: 0, bottom: 0, gap: size.spaceMd, maxHeight: SHEET_MAX,
     paddingHorizontal: size.spaceLg - size.spaceXs, paddingTop: size.spaceSm,
     borderTopLeftRadius: size.radiusXl, borderTopRightRadius: size.radiusXl,
   },
@@ -298,4 +299,5 @@ const styles = StyleSheet.create({
     paddingVertical: size.spaceSm, borderTopWidth: size.strokeHairline, borderBottomWidth: size.strokeHairline,
   },
   chips: { gap: size.spaceSm },
+  chipRow: { flexGrow: 0, flexShrink: 0 },
 });

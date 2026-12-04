@@ -3,6 +3,7 @@ import { Check, ChevronRight } from 'lucide-react-native';
 import { Student } from '../data/mock';
 import { size, T, useColors } from '../theme';
 import { BeltBadge } from './Belt';
+import { t } from '../i18n';
 import { Avatar } from './ui';
 
 /**
@@ -24,8 +25,8 @@ export function AttendanceRow({
         { backgroundColor: pressed ? c.colorBgSubtle : c.colorBgSurface, borderBottomColor: c.colorBorderDefault },
       ]}
       accessibilityRole="button"
-      accessibilityLabel={`${student.name}, ${present ? 'here' : 'not checked in'}, ${meta}`}
-      accessibilityHint="Opens check-in and techniques"
+      accessibilityLabel={t.rowLabel(student.name, present, meta)}
+      accessibilityHint={t.rowHint}
     >
       <Avatar initials={student.initials} />
       <View style={{ flex: 1, gap: size.spaceXs }}>
@@ -38,7 +39,7 @@ export function AttendanceRow({
       {present && (
         <View style={styles.here}>
           <Check size={size.iconSm} color={c.colorAccentFg} strokeWidth={size.stroke3} />
-          <T v="labelSm" c="colorAccentFg">Here</T>
+          <T v="labelSm" c="colorAccentFg">{t.here}</T>
         </View>
       )}
       <ChevronRight size={size.iconMd} color={c.colorFgTertiary} strokeWidth={size.stroke2} />
@@ -59,8 +60,8 @@ export function RequirementRow({
       style={[styles.req, { borderBottomColor: c.colorBorderDefault }]}
       accessibilityRole="checkbox"
       accessibilityState={{ checked: shown }}
-      accessibilityLabel={`${technique}, ${shown ? 'shown today' : 'not yet shown'}`}
-      accessibilityHint={shown ? 'Tap to undo' : 'Tap when you see it'}
+      accessibilityLabel={t.reqLabel(technique, shown)}
+      accessibilityHint={shown ? t.reqHintUndo : t.reqHintMark}
     >
       <View
         style={[
@@ -75,7 +76,7 @@ export function RequirementRow({
         <T v="bodySm" c="colorFgSecondary">{category}</T>
       </View>
       <T v="dataSm" c={shown ? 'colorSuccess' : 'colorFgTertiary'}>
-        {shownToday ? 'Shown · today' : 'Not yet shown'}
+        {shownToday ? t.shownTodayLabel : t.notYetShown}
       </T>
     </Pressable>
   );

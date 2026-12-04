@@ -2,6 +2,7 @@ import { ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { ArrowLeft, Check, CircleAlert, Ellipsis, Info } from 'lucide-react-native';
 import { shadow, size, T, useColors } from '../theme';
+import { t } from '../i18n';
 
 export function Avatar({ initials }: { initials: string }) {
   const c = useColors();
@@ -16,11 +17,11 @@ export function TopBar({ title, onBack, onAction }: { title: string; onBack?: ()
   const c = useColors();
   return (
     <View style={styles.topBar}>
-      <Pressable onPress={onBack} style={styles.iconHit} accessibilityRole="button" accessibilityLabel="Back">
+      <Pressable onPress={onBack} style={styles.iconHit} accessibilityRole="button" accessibilityLabel={t.back}>
         <ArrowLeft size={size.iconLg} color={c.colorFgPrimary} strokeWidth={size.stroke2} />
       </Pressable>
       <T v="titleMd" style={styles.topTitle} numberOfLines={1} accessibilityRole="header">{title}</T>
-      <Pressable onPress={onAction} style={styles.iconHit} accessibilityRole="button" accessibilityLabel="More">
+      <Pressable onPress={onAction} style={styles.iconHit} accessibilityRole="button" accessibilityLabel={t.more}>
         <Ellipsis size={size.iconLg} color={c.colorFgPrimary} strokeWidth={size.stroke2} />
       </Pressable>
     </View>

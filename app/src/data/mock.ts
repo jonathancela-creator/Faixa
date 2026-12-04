@@ -1,5 +1,10 @@
 // DATOS FICTICIOS para el prototipo. No son datos reales ni métricas.
 // Sustituir por PowerSync + Supabase en el primer corte.
+import { lang } from '../i18n';
+
+const es = lang === 'es';
+// Nombre en español solo para la versión del test; en el producto los escribe la academia.
+const L = (en: string, esp: string) => (es ? esp : en);
 
 export type Belt = 'white' | 'blue' | 'purple' | 'brown' | 'black';
 
@@ -16,6 +21,8 @@ export type Requirement = {
   id: string;
   technique: string;
   category: string;
+  /** Categoría en singular, para la línea de la fila ("Guard pass · required"). */
+  kind: string;
   required: boolean;
 };
 
@@ -30,7 +37,9 @@ export type MarkEvent = {
 };
 
 export const academy = { name: 'Gracie Puebla' };
-export const classSession = { title: 'Fundamentals · Gi', when: 'Today · 7:00 PM' };
+export const classSession = es
+  ? { title: 'Fundamentos · Gi', when: 'Hoy · 7:00 p. m.' }
+  : { title: 'Fundamentals · Gi', when: 'Today · 7:00 PM' };
 
 export const students: Student[] = [
   { id: 's1', name: 'Alex Ramirez', initials: 'AR', belt: 'white', stripes: 4, nextBelt: 'blue' },
@@ -44,30 +53,38 @@ export const students: Student[] = [
 
 export const initiallyPresent = ['s1', 's2', 's3', 's5', 's6'];
 
-const r = (id: string, technique: string, category: string, required = true): Requirement => ({
-  id, technique, category, required,
-});
+const CAT = {
+  t: { name: L('Takedowns', 'Derribos'), kind: L('Takedown', 'Derribo') },
+  g: { name: L('Guard passes', 'Pases de guardia'), kind: L('Guard pass', 'Pase de guardia') },
+  w: { name: L('Sweeps', 'Raspados'), kind: L('Sweep', 'Raspado') },
+  u: { name: L('Submissions', 'Finalizaciones'), kind: L('Submission', 'Finalización') },
+  e: { name: L('Escapes', 'Escapes'), kind: L('Escape', 'Escape') },
+};
+const r = (id: string, technique: string, required = true): Requirement => {
+  const c = CAT[id[0] as keyof typeof CAT];
+  return { id, technique, category: c.name, kind: c.kind, required };
+};
 
 /** Requisitos White → Blue (los demás tracks reusan esta lista en el prototipo). */
 export const requirements: Requirement[] = [
-  r('t1', 'Double leg', 'Takedowns'),
-  r('t2', 'Osoto gari', 'Takedowns'),
-  r('t3', 'Single leg to trip', 'Takedowns'),
-  r('g1', 'Knee cut pass', 'Guard passes'),
-  r('g2', 'Toreando', 'Guard passes'),
-  r('g3', 'Over-under pass', 'Guard passes'),
-  r('g4', 'Leg drag', 'Guard passes'),
-  r('g5', 'Body lock pass', 'Guard passes', false),
-  r('w1', 'Scissor sweep', 'Sweeps'),
-  r('w2', 'Hip bump', 'Sweeps'),
-  r('w3', 'Flower sweep', 'Sweeps'),
-  r('w4', 'Butterfly sweep', 'Sweeps'),
-  r('w5', 'Tripod sweep', 'Sweeps', false),
-  r('u1', 'Cross collar choke', 'Submissions'),
-  r('u2', 'Armbar from guard', 'Submissions'),
-  r('u3', 'Kimura', 'Submissions'),
-  r('e1', 'Mount escape (upa)', 'Escapes'),
-  r('e2', 'Side control escape', 'Escapes'),
+  r('t1', 'Double leg'),
+  r('t2', 'Osoto gari'),
+  r('t3', L('Single leg to trip', 'Single leg con barrida')),
+  r('g1', L('Knee cut pass', 'Pase knee cut')),
+  r('g2', 'Toreando'),
+  r('g3', L('Over-under pass', 'Pase over-under')),
+  r('g4', 'Leg drag'),
+  r('g5', L('Body lock pass', 'Pase body lock'), false),
+  r('w1', L('Scissor sweep', 'Raspado de tijera')),
+  r('w2', L('Hip bump', 'Hip bump')),
+  r('w3', L('Flower sweep', 'Raspado de flor')),
+  r('w4', L('Butterfly sweep', 'Raspado de mariposa')),
+  r('w5', L('Tripod sweep', 'Raspado trípode'), false),
+  r('u1', L('Cross collar choke', 'Estrangulación cruzada')),
+  r('u2', L('Armbar from guard', 'Llave de brazo desde guardia')),
+  r('u3', 'Kimura'),
+  r('e1', L('Mount escape (upa)', 'Escape de montada (upa)')),
+  r('e2', L('Side control escape', 'Escape de cien kilos')),
 ];
 
 const past = (studentId: string, requirementId: string, at: string): MarkEvent => ({
@@ -81,6 +98,6 @@ export const initialEvents: MarkEvent[] = [
   ...['t1', 't2', 'g2'].map((t) => past('s6', t, '2026-09-02')),
 ];
 
-export const beltLabel: Record<Belt, string> = {
-  white: 'White Belt', blue: 'Blue Belt', purple: 'Purple Belt', brown: 'Brown Belt', black: 'Black Belt',
-};
+export const beltLabel: Record<Belt, string> = es
+  ? { white: 'Cinta blanca', blue: 'Cinta azul', purple: 'Cinta morada', brown: 'Cinta café', black: 'Cinta negra' }
+  : { white: 'White Belt', blue: 'Blue Belt', purple: 'Purple Belt', brown: 'Brown Belt', black: 'Black Belt' };

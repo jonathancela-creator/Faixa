@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # Exporta la app a web para la vista previa publicada. Rutas relativas.
 #   export-preview.sh        → app/dist       (vista previa con panel de demo)
-#   export-preview.sh test   → app/dist-test  (modo test: sin panel, conexión real)
+#   export-preview.sh test   → app/dist-test  (modo test: sin panel, conexión real, en español)
 set -euo pipefail
 cd "$(dirname "$0")/../app"
 OUT=dist
-if [ "${1:-}" = "test" ]; then OUT=dist-test; export EXPO_PUBLIC_TEST=1; fi
+if [ "${1:-}" = "test" ]; then OUT=dist-test; export EXPO_PUBLIC_TEST=1 EXPO_PUBLIC_LANG=es; fi
 python3 ../scripts/build-tokens.py
 npx tsc --noEmit
 rm -rf "$OUT"
