@@ -8,7 +8,7 @@ Responsable: Jonathan Cervantes (diseño y producto). Habla con él en español.
 - Lee `docs/PRODUCT.md` y `docs/DESIGN.md`.
 - El diseño en Figma es la fuente visual: archivo "Faixa — BJJ Academy Platform", key `LlQqLN3hEP1JJj2o7XtZRk`.
 - Si algo está en "Decisiones abiertas", pregunta. No lo resuelvas por tu cuenta.
-- El stack no está decidido. Propón opciones con costos y espera aprobación.
+- Stack decidido: Expo (React Native) + PowerSync + Supabase. Ver "Decisiones tomadas" en `docs/PRODUCT.md`. Cualquier dependencia o servicio nuevo fuera de ese stack se propone con costos y espera aprobación.
 
 ## Reglas de producto (no negociables sin aprobación)
 1. Solo el profesor marca un requisito como demostrado. El alumno nunca tiene checkbox.

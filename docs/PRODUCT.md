@@ -33,13 +33,24 @@ Estados de Requirement Row en Figma: not-yet, shown, passed, needs-work, not-dem
 ## Decisiones abiertas
 1. **Dirección del Open Mat.** El caso de estudio y el escritorio del anfitrión (O07) dicen que se comparte al aprobar. El detalle (O03) la muestra completa a alguien que no es miembro y aún no pide entrar.
 2. **Entrada automática.** O01 permite apagar la confirmación manual y entrar al instante. Choca con "Request, don't join".
-3. **Marcar en clase.** El caso de estudio menciona un flujo móvil de 2 toques; no encontré esa pantalla. Tampoco una de asistencia móvil.
 4. **Porcentajes para el profesor.** El dashboard (A02) muestra 91% y 84%. La regla del alumno los prohíbe; falta decidir si aplica al profesor.
 5. **Asistencia en el feed.** El post de promoción (S09) publica 312 clases; el perfil dice que la asistencia nunca es pública. Definir si el feed de academia cuenta como excepción.
 6. **Idioma.** La UI está en inglés. Definir si el primer piloto es en español.
 7. **Alta y acceso.** No encontré pantallas de registro, inicio de sesión ni de unirse a una academia.
 8. **Menores.** Antes de admitirlos: consentimiento, visibilidad y fotos.
-9. **Plataforma y stack.** PWA, nativa o híbrida; backend; sincronización sin conexión.
+10. **"17 of 24" en S03.** La invitación muestra al alumno un total de requisitos. Contradice la regla 2 (nunca un total).
+11. **Shown y Passed.** `ShownMark` y `EvaluationResult` están separados. Falta decidir si un "shown" de clase llega marcado a la evaluación y qué ve el alumno cuando algo queda en "needs-work".
+12. **Deshacer una marca.** `ShownMark` no tiene revocación ni historial. Bloquea el primer corte.
+13. **Editar requisitos con marcas existentes.** Si cambia un requisito, ¿la marca sigue valiendo? Define si `Requirement` lleva versiones.
+14. **Privacidad por omisión.** Una invitación visible seguida de ninguna promoción revela un "Not yet". Tampoco está definido quién ve la nota de S05.
+15. **Quién puede marcar.** ¿Solo el profesor principal, o también asistentes? Y "Not yet" es privado entre el alumno y ¿quién más? Bloquea el primer corte.
+
+## Decisiones tomadas
+- **Marcar en clase (antes #3), 2026-12-04.** Se marca dentro de Attendance: pasar lista, tocar al alumno, tocar la técnica. Marcar en clase se siente como pasar lista, no como evaluar; Evaluate queda para la ceremonia. Falta el diseño: no existe pantalla de Attendance móvil en Figma.
+- **Stack (antes #9), 2026-12-04.** App nativa con Expo (React Native), PowerSync para sincronización sin conexión (SQLite en el teléfono), Supabase (Postgres) como backend.
+  - Privacidad de "Not yet" en dos capas: Row Level Security en Postgres y *sync rules* de PowerSync, para que los datos privados nunca se descarguen al dispositivo de quien no debe verlos.
+  - Las marcas son eventos que solo se agregan (con ID generado en el teléfono), para que la sincronización pueda reintentar sin duplicar y quede historial.
+  - Costos: Supabase y PowerSync tienen nivel gratuito para el piloto; Apple Developer 99 USD/año; Google Play 25 USD una vez. Verificar precios vigentes antes de contratar planes de pago.
 
 ## Métricas
 El caso de estudio define las que el MVP debe mover; están en la sección 11 de la página "Presentation · Case study" (nodo 54:6). Ninguna tiene línea base.
