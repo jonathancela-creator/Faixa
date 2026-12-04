@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Platform, Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
@@ -8,11 +8,32 @@ import { ModeProvider, size, T, useAppFonts, useColors } from './src/theme';
 /**
  * En web (la vista previa) la app se muestra dentro de un marco de teléfono,
  * con un panel de demo al lado para ver cada estado. En el teléfono, solo la app.
+ *
+ * Modo test (EXPO_PUBLIC_TEST=1): sin panel, para sesiones con profesores.
+ * La conexión es la real del dispositivo (modo avión = sin conexión) y recargar reinicia.
  */
+const TEST = process.env.EXPO_PUBLIC_TEST === '1';
+
+function useDeviceOffline() {
+  const [offline, setOffline] = useState(
+    Platform.OS === 'web' && typeof navigator !== 'undefined' ? !navigator.onLine : false,
+  );
+  useEffect(() => {
+    if (Platform.OS !== 'web' || typeof window === 'undefined') return;
+    const on = () => setOffline(false);
+    const off = () => setOffline(true);
+    window.addEventListener('online', on);
+    window.addEventListener('offline', off);
+    return () => { window.removeEventListener('online', on); window.removeEventListener('offline', off); };
+  }, []);
+  return offline;
+}
 export default function App() {
   const fontsReady = useAppFonts();
   const [demo, setDemo] = useState<DemoState>('ready');
-  const [offline, setOffline] = useState(false);
+  const [demoOffline, setOffline] = useState(false);
+  const deviceOffline = useDeviceOffline();
+  const offline = TEST ? deviceOffline : demoOffline;
   const [key, setKey] = useState(0);
 
   if (!fontsReady) return null;
@@ -25,7 +46,9 @@ export default function App() {
     <SafeAreaProvider>
       <ModeProvider mode="light">
         <StatusBar style="dark" />
-        {Platform.OS === 'web' ? (
+        {Platform.OS === 'web' && TEST ? (
+          <TestFrame>{screen}</TestFrame>
+        ) : Platform.OS === 'web' ? (
           <Preview
             demo={demo}
             setDemo={setDemo}
@@ -40,6 +63,26 @@ export default function App() {
         )}
       </ModeProvider>
     </SafeAreaProvider>
+  );
+}
+
+/** Modo test: solo el teléfono. En pantallas angostas (un teléfono real) ocupa todo. */
+function TestFrame({ children }: { children: React.ReactNode }) {
+  const c = useColors();
+  const { width, height } = useWindowDimensions();
+  const narrow = width < PHONE_W + size.spaceLg * 2;
+  return (
+    <View style={[styles.testPage, { backgroundColor: narrow ? c.colorBgCanvas : c.colorBgSubtle }]}>
+      <View
+        style={[
+          styles.phone,
+          narrow ? { width, height, borderRadius: 0, borderWidth: 0 } : { borderColor: c.colorBorderStrong },
+          { backgroundColor: c.colorBgCanvas },
+        ]}
+      >
+        {children}
+      </View>
+    </View>
   );
 }
 
@@ -107,6 +150,7 @@ const styles = StyleSheet.create({
     flex: 1, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-start', justifyContent: 'center',
     gap: size.spaceXl, padding: size.spaceLg,
   },
+  testPage: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   pageNarrow: { padding: 0, gap: size.spaceLg, paddingBottom: size.spaceXl },
   phone: {
     width: PHONE_W, height: PHONE_H, maxWidth: '100%', borderWidth: size.strokeHairline,
