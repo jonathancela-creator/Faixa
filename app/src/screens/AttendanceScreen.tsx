@@ -150,7 +150,11 @@ export function AttendanceScreen({ demo, offline, onRetry }: { demo: DemoState; 
       {open && <StudentSheet student={open} events={events} onMark={mark} onClose={() => setOpenId(null)} />}
 
       {toast && (
-        <View style={[styles.toastWrap, { bottom: insets.bottom + size.spaceLg }]} pointerEvents="box-none">
+        // Con la hoja abierta, el aviso va arriba: abajo taparía "Done".
+        <View
+          style={[styles.toastWrap, open ? { top: insets.top + size.touchComfortable + size.spaceSm } : { bottom: insets.bottom + size.spaceLg }]}
+          pointerEvents="box-none"
+        >
           <Toast message={toast.message} action={toast.undo ? 'Undo' : undefined} onAction={toast.undo} />
         </View>
       )}
