@@ -1,4 +1,6 @@
-/* Generado a partir de las variables de Figma (Primitives + Semantic). */
+/* Tokens de Faixa. Fuente: variables de Figma (Primitives + Semantic), copia en
+   design/figma-variables.txt. Verificar con: python3 scripts/check-tokens.py
+   Tipografía, tracking y sombras vienen de estilos de Figma, no de variables. */
 :root {
   --gi-0: #ffffff;
   --gi-50: #f8f7f3;
@@ -60,36 +62,79 @@
   --color-danger: var(--status-danger);
   --color-danger-subtle: var(--status-danger-subtle);
 
-  --space-xs: 4px;
-  --space-sm: 8px;
-  --space-md: 16px;
-  --space-lg: 24px;
-  --space-xl: 32px;
-  --space-2xl: 48px;
-  --space-3xl: 64px;
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-xl: 24px;
-  --radius-full: 999px;
-  --icon-sm: 16px;
-  --icon-md: 20px;
-  --icon-lg: 24px;
-  --touch-min: 44px;
-  --touch-comfortable: 48px;
-  --touch-large: 56px;
-  /* Primitivas de grosor (Figma: Primitives/stroke/*). */
+  /* ---- Primitivas de tamaño (Figma: Primitives). No usar directo en componentes
+     salvo que la escala semántica no tenga el valor (p. ej. 12, 20). ---- */
+  --space-0: 0;
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-48: 48px;
+  --space-64: 64px;
+  --space-80: 80px;
+  --space-96: 96px;
+  --radius-0: 0;
+  --radius-4: 4px;
+  --radius-8: 8px;
+  --radius-12: 12px;
+  --radius-16: 16px;
+  --radius-24: 24px;
+  --radius-999: 999px;
+  --size-16: 16px;
+  --size-20: 20px;
+  --size-24: 24px;
+  --size-32: 32px;
+  --size-40: 40px;
+  --size-44: 44px;
+  --size-48: 48px;
+  --size-56: 56px;
+  --size-64: 64px;
   --stroke-1: 1px;
   --stroke-1-5: 1.5px;
   --stroke-2: 2px;
   --stroke-3: 3px;
-  --stroke-hairline: 1px;
-  --stroke-focus: 2px;
 
-  /* Contorno de cinta: separa la cinta del fondo (WCAG 1.4.11, >= 3:1).
+  /* ---- Escala semántica de tamaño ---- */
+  --space-xs: var(--space-4);
+  --space-sm: var(--space-8);
+  --space-md: var(--space-16);
+  --space-lg: var(--space-24);
+  --space-xl: var(--space-32);
+  --space-2xl: var(--space-48);
+  --space-3xl: var(--space-64);
+  --radius-sm: var(--radius-8);
+  --radius-md: var(--radius-12);
+  --radius-lg: var(--radius-16);
+  --radius-xl: var(--radius-24);
+  --radius-full: var(--radius-999);
+  --icon-sm: var(--size-16);
+  --icon-md: var(--size-20);
+  --icon-lg: var(--size-24);
+  --touch-min: var(--size-44);
+  --touch-comfortable: var(--size-48);
+  --touch-large: var(--size-56);
+  --stroke-hairline: var(--stroke-1);
+  --stroke-focus: var(--stroke-2);
+
+  /* ---- Cinta (semántica). Los componentes usan estos, no las primitivas --belt-*.
+     Los colores de cinta solo se usan cuando significan una cinta. ---- */
+  --color-belt-white: var(--belt-white);
+  --color-belt-blue: var(--belt-blue);
+  --color-belt-purple: var(--belt-purple);
+  --color-belt-brown: var(--belt-brown);
+  --color-belt-black: var(--belt-black);
+  --color-belt-sleeve: var(--belt-sleeve);
+  --color-belt-sleeve-red: var(--belt-sleeve-red);
+  --color-belt-stripe: var(--belt-stripe);
+  /* Contorno: separa la cinta del fondo (WCAG 1.4.11, >= 3:1).
      Light: gi-500 da 4.5–5.3:1 sobre canvas, surface y subtle. */
-  --belt-outline: var(--gi-500);
-  /* Grosor del contorno: 2 px en Belt Bar hero (ceremonia), 1 px en compact y Belt Badge. */
+  --color-belt-outline: var(--gi-500);
+  /* 2 px en Belt Bar hero (ceremonia); 1 px en compact y Belt Badge. */
   --stroke-belt: var(--stroke-1);
   --stroke-belt-hero: var(--stroke-2);
 
@@ -166,5 +211,5 @@
 
   /* Mat: mat-300 da 3.9–5.8:1 sobre mat-700/800/900. Sin él, la cinta azul
      queda a 2.1:1 sobre el canvas de ceremonia. */
-  --belt-outline: var(--mat-300);
+  --color-belt-outline: var(--mat-300);
 }
