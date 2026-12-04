@@ -80,6 +80,53 @@
   --touch-large: 56px;
   --stroke-hairline: 1px;
   --stroke-focus: 2px;
+
+  /* Contorno de cinta: separa la cinta del fondo (WCAG 1.4.11, >= 3:1).
+     Light: gi-500 da 4.5–5.3:1 sobre canvas, surface y subtle. */
+  --belt-outline: var(--gi-500);
+
+  /* Familias */
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-ui: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  /* Estilos de texto. Uso: font: var(--text-body-md); letter-spacing: var(--tracking-body-md);
+     Geist Mono (data/*) solo para datos reales. */
+  --text-display-xl: 800 64px/64px var(--font-display);
+  --text-display-lg: 700 44px/46px var(--font-display);
+  --text-display-md: 700 32px/36px var(--font-display);
+  --text-title-lg: 600 24px/28px var(--font-display);
+  --text-title-md: 600 20px/26px var(--font-ui);
+  --text-title-sm: 600 16px/22px var(--font-ui);
+  --text-body-lg: 400 18px/27px var(--font-ui);
+  --text-body-md: 400 16px/24px var(--font-ui);
+  --text-body-sm: 400 14px/20px var(--font-ui);
+  --text-label-md: 500 14px/18px var(--font-ui);
+  --text-label-sm: 500 12px/16px var(--font-ui);
+  --text-data-md: 500 14px/18px var(--font-mono);
+  --text-data-sm: 500 12px/16px var(--font-mono);
+
+  --tracking-display-xl: -0.03em;
+  --tracking-display-lg: -0.025em;
+  --tracking-display-md: -0.02em;
+  --tracking-title-lg: -0.01em;
+  --tracking-title-md: -0.005em;
+  --tracking-title-sm: 0;
+  --tracking-body-lg: 0;
+  --tracking-body-md: 0;
+  --tracking-body-sm: 0;
+  --tracking-label-md: 0;
+  --tracking-label-sm: 0;
+  --tracking-data-md: 0;
+  --tracking-data-sm: 0;
+
+  /* display/xl usa el corte óptico de 96 pt de Bricolage. */
+  --variation-display-xl: "opsz" 96;
+
+  /* Sombras (estilos de efecto de Figma; color gi-900 con alfa). */
+  --shadow-sm: 0 2px 6px 0 rgb(18 17 16 / 0.08);
+  --shadow-md: 0 6px 16px 0 rgb(18 17 16 / 0.10);
+  --shadow-lg: 0 16px 40px 0 rgb(18 17 16 / 0.14);
 }
 
 [data-mode="mat"] {
@@ -108,4 +155,8 @@
   --color-warning-subtle: var(--mat-700);
   --color-danger: var(--status-danger);
   --color-danger-subtle: var(--mat-700);
+
+  /* Mat: mat-300 da 3.9–5.8:1 sobre mat-700/800/900. Sin él, la cinta azul
+     queda a 2.1:1 sobre el canvas de ceremonia. */
+  --belt-outline: var(--mat-300);
 }

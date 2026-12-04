@@ -20,7 +20,12 @@ Bricolage Grotesque (display y ceremonia), Geist (UI), Geist Mono (solo datos re
 | label/md, sm | Geist Medium | 14/18, 12/16 |
 | data/md, sm | Geist Mono Medium | 14/18, 12/16 |
 
-Sombras: shadow/sm, md, lg (valores en Figma; no están en tokens.css).
+Uso en CSS: `font: var(--text-body-md); letter-spacing: var(--tracking-body-md);`. display/xl añade `font-variation-settings: var(--variation-display-xl)`.
+
+Sombras: `--shadow-sm` (Card raised), `--shadow-md` (Toast), `--shadow-lg` (Sheet / Dialog). Tomadas de los estilos de efecto de Figma. En modo Mat no tienen variante: sobre azul oscuro casi no se ven, así que la elevación en ceremonia depende del color de superficie, no de la sombra.
+
+## Contorno de cinta
+`--belt-outline` dibuja el borde de toda Belt Bar y Belt Badge. La cinta blanca sobre el canvas Light tiene contraste 1.08:1 y la azul sobre el canvas Mat 2.09:1; sin contorno, la notación central del producto no pasa WCAG 1.4.11 (3:1 para gráficos). Light: gi-500. Mat: mat-300. **Pendiente en Figma:** crear la variable y aplicarla al componente Belt Bar.
 
 ## Páginas de componentes
 Icons 5:2 · Button 6:2 · Icon Button 6:156 · Fields 7:2 · Segmented 7:132 · Badges & Chips 8:2 · Belt Bar 8:85 · Avatar & Card 9:2 · Rows 10:2 · Navigation 12:2 · Feedback 14:2 · Overlays & Data 16:2 · Photo 50:2
