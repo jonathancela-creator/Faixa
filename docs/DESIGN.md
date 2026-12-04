@@ -25,7 +25,9 @@ Uso en CSS: `font: var(--text-body-md); letter-spacing: var(--tracking-body-md);
 Sombras: `--shadow-sm` (Card raised), `--shadow-md` (Toast), `--shadow-lg` (Sheet / Dialog). Tomadas de los estilos de efecto de Figma. En modo Mat no tienen variante: sobre azul oscuro casi no se ven, así que la elevación en ceremonia depende del color de superficie, no de la sombra.
 
 ## Contorno de cinta
-`--belt-outline` dibuja el borde de toda Belt Bar (y debería dibujar el de Belt Badge). La cinta blanca sobre el canvas Light tiene contraste 1.08:1 y la azul sobre el canvas Mat 2.09:1; sin contorno, la notación central del producto no pasa WCAG 1.4.11 (3:1 para gráficos). Light: gi-500. Mat: mat-300. En Figma: variable `color/belt/outline` (colección Semantic), aplicada como borde interior de 1 px a las 10 variantes de Belt Bar. **Pendiente:** Belt Badge todavía no lo usa.
+`--belt-outline` dibuja el borde de toda Belt Bar y Belt Badge. La cinta blanca sobre el canvas Light tiene contraste 1.08:1 y la azul sobre el canvas Mat 2.09:1; sin contorno, la notación central del producto no pasa WCAG 1.4.11 (3:1 para gráficos). Light: gi-500. Mat: mat-300. En Figma: variable `color/belt/outline` (colección Semantic), borde interior en Belt Bar y en la mini cinta de Belt Badge.
+
+Grosor: **2 px** en Belt Bar hero (`--stroke-belt-hero`), porque en ceremonia la cinta es la protagonista y 1 px se leía como un filo de luz. **1 px** en Belt Bar compact y Belt Badge (`--stroke-belt`); en una cinta de 8 px de alto, 2 px se comerían la mitad del color.
 
 ## Páginas de componentes
 Icons 5:2 · Button 6:2 · Icon Button 6:156 · Fields 7:2 · Segmented 7:132 · Badges & Chips 8:2 · Belt Bar 8:85 · Avatar & Card 9:2 · Rows 10:2 · Navigation 12:2 · Feedback 14:2 · Overlays & Data 16:2 · Photo 50:2

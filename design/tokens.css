@@ -84,6 +84,9 @@
   /* Contorno de cinta: separa la cinta del fondo (WCAG 1.4.11, >= 3:1).
      Light: gi-500 da 4.5–5.3:1 sobre canvas, surface y subtle. */
   --belt-outline: var(--gi-500);
+  /* Grosor del contorno: 2 px en Belt Bar hero (ceremonia), 1 px en compact y Belt Badge. */
+  --stroke-belt: var(--stroke-hairline);
+  --stroke-belt-hero: 2px;
 
   /* Familias */
   --font-display: "Bricolage Grotesque", system-ui, sans-serif;
