@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AttendanceRow, RequirementRow } from '../components/Rows';
-import { Banner, Button, Chip, Section, Toast, TopBar } from '../components/ui';
+import { Banner, Button, CheckCircle, Chip, Section, Toast, TopBar } from '../components/ui';
 import { BeltBadge } from '../components/Belt';
 import {
   academy, beltLabel, classSession, initialEvents, initiallyPresent, MarkEvent, requirements, Student, students,
@@ -129,7 +129,6 @@ export function AttendanceScreen({ demo, offline, onRetry }: { demo: DemoState; 
             <View style={styles.head}>
               <T v="dataSm" c="colorFgSecondary">{`${classSession.when} · ${academy.name}`}</T>
               <T v="titleLg">{`${present.size} here`}</T>
-              <T v="bodySm" c="colorFgSecondary">Tap the circle to check someone in. Tap their name to mark what you saw today.</T>
             </View>
           </Section>
           <View style={{ borderTopWidth: size.strokeHairline, borderTopColor: c.colorBorderDefault }}>
@@ -140,14 +139,22 @@ export function AttendanceScreen({ demo, offline, onRetry }: { demo: DemoState; 
                 present={present.has(s.id)}
                 meta={metaFor(s)}
                 onOpen={() => setOpenId(s.id)}
-                onToggle={() => togglePresent(s)}
               />
             ))}
           </View>
         </ScrollView>
       )}
 
-      {open && <StudentSheet student={open} events={events} onMark={mark} onClose={() => setOpenId(null)} />}
+      {open && (
+        <StudentSheet
+          student={open}
+          events={events}
+          present={present.has(open.id)}
+          onTogglePresent={() => togglePresent(open)}
+          onMark={mark}
+          onClose={() => setOpenId(null)}
+        />
+      )}
 
       {toast && (
         // Con la hoja abierta, el aviso va arriba: abajo taparía "Done".
@@ -163,9 +170,10 @@ export function AttendanceScreen({ demo, offline, onRetry }: { demo: DemoState; 
 }
 
 function StudentSheet({
-  student, events, onMark, onClose,
+  student, events, present, onTogglePresent, onMark, onClose,
 }: {
-  student: Student; events: MarkEvent[]; onMark: (s: Student, reqId: string, kind: 'shown' | 'unshown') => void; onClose: () => void;
+  student: Student; events: MarkEvent[]; present: boolean; onTogglePresent: () => void;
+  onMark: (s: Student, reqId: string, kind: 'shown' | 'unshown') => void; onClose: () => void;
 }) {
   const c = useColors();
   const insets = useSafeAreaInsets();
@@ -184,6 +192,8 @@ function StudentSheet({
     }
     return out;
   }, [events, student.id]);
+  // Si hoy ya se le marcó algo, estuvo en clase: no se puede quitar la asistencia sin deshacer las marcas.
+  const markedToday = requirements.some((r) => isToday(r.id));
   const [cat, setCat] = useState(() => categories.find((x) => x.open > 0)?.name ?? categories[0].name);
 
   const inCat = requirements.filter((r) => r.category === cat);
@@ -209,8 +219,26 @@ function StudentSheet({
             <T v="bodySm" c="colorFgSecondary">→</T>
             <BeltBadge belt={student.nextBelt} />
           </View>
-          <T v="bodySm" c="colorFgSecondary">Tap a technique when you see {student.name.split(' ')[0]} do it.</T>
         </View>
+
+        <Pressable
+          onPress={markedToday ? undefined : onTogglePresent}
+          disabled={markedToday}
+          style={[styles.checkIn, { borderColor: c.colorBorderDefault }]}
+          accessibilityRole="checkbox"
+          accessibilityState={{ checked: present, disabled: markedToday }}
+          accessibilityLabel="Here today"
+        >
+          <CheckCircle on={present} />
+          <View style={{ flex: 1, gap: size.space2 }}>
+            <T v="titleSm">Here today</T>
+            <T v="bodySm" c="colorFgSecondary">
+              {markedToday ? `Marked today, so ${student.name.split(' ')[0]} was here.` : present ? 'Checked in.' : 'Tap to check in.'}
+            </T>
+          </View>
+        </Pressable>
+
+        <T v="bodySm" c="colorFgSecondary">Tap a technique when you see {student.name.split(' ')[0]} do it.</T>
 
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips} accessibilityRole="tablist">
           {categories.map((x) => (
@@ -265,5 +293,9 @@ const styles = StyleSheet.create({
   },
   handle: { alignSelf: 'center', width: size.size40, height: size.spaceXs, borderRadius: size.radiusFull },
   beltLine: { flexDirection: 'row', alignItems: 'center', gap: size.spaceSm },
+  checkIn: {
+    flexDirection: 'row', alignItems: 'center', gap: size.spaceMd, minHeight: size.touchLarge,
+    paddingVertical: size.spaceSm, borderTopWidth: size.strokeHairline, borderBottomWidth: size.strokeHairline,
+  },
   chips: { gap: size.spaceSm },
 });

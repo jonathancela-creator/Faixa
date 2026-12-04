@@ -1,47 +1,48 @@
 import { Pressable, StyleSheet, View } from 'react-native';
-import { Check } from 'lucide-react-native';
+import { Check, ChevronRight } from 'lucide-react-native';
 import { Student } from '../data/mock';
 import { size, T, useColors } from '../theme';
 import { BeltBadge } from './Belt';
-import { Avatar, CheckCircle } from './ui';
+import { Avatar } from './ui';
 
 /**
  * Fila de asistencia (Figma: Attendance Row).
- * Dos objetivos: el cuerpo abre al alumno; el círculo (56 px) marca asistencia.
+ * Un solo objetivo: toda la fila abre al alumno. La asistencia se muestra, no se toca aquí:
+ * se marca en la hoja del alumno o al marcar una técnica.
  */
 export function AttendanceRow({
-  student, present, meta, onOpen, onToggle,
+  student, present, meta, onOpen,
 }: {
-  student: Student; present: boolean; meta: string; onOpen: () => void; onToggle: () => void;
+  student: Student; present: boolean; meta: string; onOpen: () => void;
 }) {
   const c = useColors();
   return (
-    <View style={[styles.row, { backgroundColor: c.colorBgSurface, borderBottomColor: c.colorBorderDefault }]}>
-      <Pressable
-        style={styles.body}
-        onPress={onOpen}
-        accessibilityRole="button"
-        accessibilityLabel={`${student.name}. Open to mark techniques`}
-      >
-        <Avatar initials={student.initials} />
-        <View style={{ flex: 1, gap: size.spaceXs }}>
-          <T v="titleSm" numberOfLines={1}>{student.name}</T>
-          <View style={styles.meta}>
-            <BeltBadge belt={student.belt} />
-            <T v="labelSm" c="colorFgSecondary" numberOfLines={1} style={{ flexShrink: 1 }}>{meta}</T>
-          </View>
+    <Pressable
+      onPress={onOpen}
+      style={({ pressed }) => [
+        styles.row,
+        { backgroundColor: pressed ? c.colorBgSubtle : c.colorBgSurface, borderBottomColor: c.colorBorderDefault },
+      ]}
+      accessibilityRole="button"
+      accessibilityLabel={`${student.name}, ${present ? 'here' : 'not checked in'}, ${meta}`}
+      accessibilityHint="Opens check-in and techniques"
+    >
+      <Avatar initials={student.initials} />
+      <View style={{ flex: 1, gap: size.spaceXs }}>
+        <T v="titleSm" numberOfLines={1}>{student.name}</T>
+        <View style={styles.meta}>
+          <BeltBadge belt={student.belt} />
+          <T v="labelSm" c="colorFgSecondary" numberOfLines={1} style={{ flexShrink: 1 }}>{meta}</T>
         </View>
-      </Pressable>
-      <Pressable
-        onPress={onToggle}
-        style={styles.hit}
-        accessibilityRole="checkbox"
-        accessibilityState={{ checked: present }}
-        accessibilityLabel={`Check in ${student.name}`}
-      >
-        <CheckCircle on={present} />
-      </Pressable>
-    </View>
+      </View>
+      {present && (
+        <View style={styles.here}>
+          <Check size={size.iconSm} color={c.colorAccentFg} strokeWidth={size.stroke3} />
+          <T v="labelSm" c="colorAccentFg">Here</T>
+        </View>
+      )}
+      <ChevronRight size={size.iconMd} color={c.colorFgTertiary} strokeWidth={size.stroke2} />
+    </Pressable>
   );
 }
 
@@ -89,12 +90,11 @@ const REQ_H = 74;
 
 const styles = StyleSheet.create({
   row: {
-    flexDirection: 'row', alignItems: 'center', minHeight: ROW_H,
-    paddingLeft: size.spaceMd, paddingRight: size.spaceSm, borderBottomWidth: size.strokeHairline,
+    flexDirection: 'row', alignItems: 'center', minHeight: ROW_H, gap: size.spaceSm + size.spaceXs,
+    paddingVertical: size.spaceSm, paddingLeft: size.spaceMd, paddingRight: size.spaceSm, borderBottomWidth: size.strokeHairline,
   },
-  body: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: size.spaceSm + size.spaceXs, paddingVertical: size.spaceSm },
   meta: { flexDirection: 'row', alignItems: 'center', gap: size.spaceSm },
-  hit: { width: size.touchLarge, height: size.touchLarge, alignItems: 'center', justifyContent: 'center' },
+  here: { flexDirection: 'row', alignItems: 'center', gap: size.spaceXs },
   req: {
     flexDirection: 'row', alignItems: 'center', gap: size.spaceMd, minHeight: REQ_H,
     paddingHorizontal: size.spaceMd, borderBottomWidth: size.strokeHairline,

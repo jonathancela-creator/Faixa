@@ -47,6 +47,7 @@ Estados de Requirement Row en Figma: not-yet, shown, passed, needs-work, not-dem
 
 ## Decisiones tomadas
 - **Marcar en clase (antes #3), 2026-12-04.** Se marca dentro de Attendance: pasar lista, tocar al alumno, tocar la técnica. Marcar en clase se siente como pasar lista, no como evaluar; Evaluate queda para la ceremonia. Falta el diseño: no existe pantalla de Attendance móvil en Figma.
+- **Fila de Asistencia, 2026-12-04.** Tocar la fila entera abre al alumno; la fila tiene un solo objetivo. La asistencia se muestra en la fila ("Here") pero se marca en la hoja del alumno ("Here today") o al marcar una técnica, que implica que estuvo. Si hoy ya tiene marcas, la asistencia no se puede quitar sin deshacerlas. Costo aceptado: quien solo vino a rodar cuesta dos toques (abrir y marcar).
 - **Stack (antes #9), 2026-12-04.** App nativa con Expo (React Native), PowerSync para sincronización sin conexión (SQLite en el teléfono), Supabase (Postgres) como backend.
   - Privacidad de "Not yet" en dos capas: Row Level Security en Postgres y *sync rules* de PowerSync, para que los datos privados nunca se descarguen al dispositivo de quien no debe verlos.
   - Las marcas son eventos que solo se agregan (con ID generado en el teléfono), para que la sincronización pueda reintentar sin duplicar y quede historial.
