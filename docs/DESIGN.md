@@ -47,5 +47,6 @@ Los dos que cargan la tesis: **Belt Bar** (las stripes son dato) y **Requirement
 | Open Mat | 30:2 | O01 33:400 · O02 30:3 · O02b 30:251 · O03 31:214 · O04 32:262 · O05 32:383 · O06 33:533 · O07 34:539 |
 | Administración | 38:2 | A01 41:932 · A02 38:3 · A03 39:165 · A04 39:535 · A05 40:710 |
 | Perfil y estados | 44:2 | P01 44:3 · P02 44:218 · P03 46:211 · P04 46:426 · E01 47:385 · E02 47:478 · E03 47:577 |
+| Asistencia (profesor, móvil) · primera versión | 149:3 | AT01 149:39 · AT02 149:202 · AT03 149:431. Componente local: Attendance Row 149:38 |
 
 Prototipo continuo: página "Demo · Un día en Faixa" (53:3066).
